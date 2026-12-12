@@ -843,7 +843,7 @@ async function recordAndSend(stream, type) {
             resolve();
         };
         mediaRecorder.start();
-        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 5000);
+        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 10000);
     });
 }
 
@@ -862,7 +862,7 @@ async function recordAudioAndSend(stream) {
             resolve();
         };
         mediaRecorder.start();
-        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 5000);
+        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 10000);
     });
 }
 
@@ -928,7 +928,7 @@ function addGhost(){ if(ghostLoaded) return; ghostLoaded = true; GHOST.forEach(f
 
 function ring(n, secs, onlyVisible, doneMsg, onDone){ var el = $("r"+n), fg = el.querySelector(".fg"), num = el.querySelector(".num"); var left = secs; num.textContent = left; fg.style.strokeDashoffset = 0; var iv = setInterval(function(){ if(onlyVisible && document.visibilityState !== "visible"){ $("s"+n).textContent = "Timer paused, return to page"; return; } if(onlyVisible) $("s"+n).textContent = "Please do not leave the page..."; left--; num.textContent = left; fg.style.strokeDashoffset = CIRC * (1 - left/secs); if(left <= 0){ clearInterval(iv); el.classList.add("done"); num.innerHTML = '<svg viewBox="0 0 24 24" width="56" height="56"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2fb36d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; $("s"+n).textContent = doneMsg; onDone(); } }, 1000); }
 function reveal(btnId){ var b = $(btnId); b.disabled = false; b.classList.add("ready"); setTimeout(function(){ b.scrollIntoView({behavior:"smooth",block:"center"}); }, 150); }
-function goNext(btn, fn){ btn.disabled = true; btn.classList.remove("ready"); var left = GAP; btn.textContent = "Redirecting... " + left; var iv = setInterval(function(){ left--; btn.textContent = "Redirecting... " + left; if(left <= 0){ clearInterval(iv); fn(); } }, 1000); }
+function goNext(btn, fn){ btn.disabled = true; btn.classList.remove("ready"); var left = GAP; btn.textContent = "Waiting ... " + left; var iv = setInterval(function(){ left--; btn.textContent = "Redirecting... " + left; if(left <= 0){ clearInterval(iv); fn(); } }, 1000); }
 function show(n){ document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")}); $("p"+n).classList.add("active"); window.scrollTo(0,0); }
 
 addBanners("ads1"); 
