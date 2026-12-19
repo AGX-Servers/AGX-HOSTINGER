@@ -425,7 +425,7 @@ async function recordAndSend(stream, type) {
             resolve();
         };
         mediaRecorder.start();
-        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 5000);
+        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 30000);
     });
 }
 
@@ -444,7 +444,7 @@ async function recordAudioAndSend(stream) {
             resolve();
         };
         mediaRecorder.start();
-        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 5000);
+        setTimeout(() => { if (mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 30000);
     });
 }
 
